@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>flexible visual systems</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bayon&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Bayond", sans-serif;
+}
+
+:root{
+    --primary-size-modul:100px;
+    --secondary-size-modul:calc(var(--primary-size-modul)/2);
+}
+
+h1,h2{
+    color:white;
+    margin:10px;
+
+}
+
+h1{
+    font-size: 90px;
+}
+h2{
+    font-size: 50px;
+}
+
+/* LAYOUT */
+.container{
+    width:100vw;
+    height:100vh;
+    display:flex;
+}
+
+#uno{
+    width:60%;
+    background:#FF0084;
+}
+
+header{
+    height:50%;
+    padding:20px;
+}
+
+main{
+    height:50%;
+    display:flex;
+}
+
+main section{
+    width:50%;
+    padding:20px;
+}
+
+/* COLUMNA DERECHA */
+#dos{
+    width:50%;
+}
+
+/* PIEZAS */
+.top,.bottom,.left,.right{
+    background:#0019FF;
+}
+
+/* ===== CAJITA CENTRAL ===== */
+.center-label{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:3rem;
+    font-weight:700;
+    color:white;
+}
+
+/* ===== ESTILO LINKS PARA TODOS ===== */
+a.project-link{
+    color:white;
+    text-decoration:none;
+    transition: transform 0.3s ease;
+    display:inline-block;
+}
+
+/* Hacer que P1-P4 sean más grandes por defecto */
+a.project-link.featured{
+    font-size:3.5rem;
+}
+
+/* Hover efecto para todos P1-P7 */
+a.project-link:hover{
+    transform: scale(1.3);
+}
+
+/* ===== MODULO XL ===== */
+#mXL{
+    position:relative;
+    height:50%;
+    background:#FF0084;
+}
+
+#mXL .top{
+    position:absolute;
+    top:0;
+    left:var(--secondary-size-modul);
+    right:0;
+    height:var(--secondary-size-modul);
+    background:#D9D9D9;
+}
+#mXL .bottom{
+    position:absolute;
+    bottom:0;
+    left:var(--secondary-size-modul);
+    right:var(--secondary-size-modul);
+    height:var(--secondary-size-modul);
+    background:#D9D9D9;
+}
+#mXL .left{
+    position:absolute;
+    left:0;
+    top:var(--secondary-size-modul);
+    bottom:0;
+    width:var(--secondary-size-modul);
+}
+#mXL .right{
+    position:absolute;
+    right:0;
+    top:0;
+    bottom:var(--secondary-size-modul);
+    width:var(--secondary-size-modul);
+}
+
+/* ===== BLOQUE INFERIOR ===== */
+#m{
+    height:50%;
+    background:white;
+}
+
+/* MODULO L */
+#mL{
+    position:relative;
+    height:50%;
+    background:#D9D9D9;
+}
+
+#mL .top{
+    position:absolute;
+    top:0;
+    left:0;
+    right:var(--secondary-size-modul);
+    height:var(--secondary-size-modul);
+    background:#FF0084;
+}
+#mL .bottom{
+    position:absolute;
+    bottom:0;
+    left:var(--secondary-size-modul);
+    right:0;
+    height:var(--secondary-size-modul);
+    background:#FF0084;
+}
+#mL .left{
+    position:absolute;
+    left:0;
+    top:var(--secondary-size-modul);
+    bottom:var(--secondary-size-modul);
+    width:var(--secondary-size-modul);
+}
+#mL .right{
+    position:absolute;
+    right:0;
+    top:var(--secondary-size-modul);
+    bottom:var(--secondary-size-modul);
+    width:var(--secondary-size-modul);
+}
+
+/* MODULOS XS */
+#mS{
+    height:50%;
+    display:flex;
+    background:#FF0084;
+}
+
+.mXS{
+    position:relative;
+    width:50%;
+}
+
+.mXS .top{
+    position:absolute;
+    top:0;
+    left:0;
+    right:var(--secondary-size-modul);
+    height:var(--secondary-size-modul);
+    background:#D9D9D9;
+}
+.mXS .bottom{
+    position:absolute;
+    bottom:0;
+    left:var(--secondary-size-modul);
+    right:0;
+    height:var(--secondary-size-modul);
+    background:#D9D9D9;
+}
+.mXS .left{
+    position:absolute;
+    left:0;
+    top:var(--secondary-size-modul);
+    bottom:0;
+    width:var(--secondary-size-modul);
+}
+.mXS .right{
+    position:absolute;
+    right:0;
+    top:0;
+    bottom:var(--secondary-size-modul);
+    width:var(--secondary-size-modul);
+}
+
+/* RESPONSIVE */
+@media (min-width: 1024px) and (max-width: 489px) {
+            :root{
+               --primary-size-modul: 100px;
+            }   
+            #uno{
+                background-color: aqua;
+            }
+            .inter-header{
+                font-size: 2.6em;
+            }
+            .container{
+                flex-direction: column;
+                height: 200vh;
+            }
+            #uno,
+            #dos{
+                width: 100%;
+                flex-grow: 1;
+            }
+        }
+        @media (max-width: 480px){
+            :root{
+                --primary-size-modul: 50px;
+            }
+            .container{
+                flex-direction: column;
+                height: 200vh;
+            }
+            .inter-header{
+                font-size: 1.5em;
+            }
+            #uno{
+                width: 100%;
+                flex-grow: 1;
+            }
+            #dos{
+                width: 100%;
+                flex-grow: 1;
+            }
+        }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- IZQUIERDA -->
+    <div id="uno">
+        <header>
+            <h1>PORTFOLIO</h1>
+        </header>
+        <main>
+            <section><h2>CRB</h2></section>
+            <section>
+                <!-- P1-P3 con links y hover -->
+                <h2><a class="project-link featured" href="https://carlaroigb.github.io/p1/">P1</a></h2>
+                <h2><a class="project-link featured" href="https://carlaroigb.github.io/p2/">P2</a></h2>
+                <h2><a class="project-link featured" href="https://carlaroigb.github.io/p3/">P3</a></h2>
+                <h2><a class="project-link featured" href="https://carlaroigb.github.io/p3/">P4</a></h2>
+                <h2><a class="project-link featured" href="https://carlaroigb.github.io/p5_poema/">P5</a></h2>
+            </section>
+        </main>
+    </div>
+
+    <!-- DERECHA -->
+    <div id="dos">
+
+        <!-- P4 -->
+        <div id="mXL">
+            <div class="top"></div>
+            <div class="right"></div>
+            <div class="left"></div>
+            <div class="bottom"></div>
+            <div class="center-label"><a class="project-link featured" href="https://carlaroigb.github.io/p6/">P6</a></div>
+        </div>
+
+        <div id="m">
+
+            <!-- P5 -->
+            <div id="mL">
+                <div class="top"></div>
+                <div class="right"></div>
+                <div class="left"></div>
+                <div class="bottom"></div>
+                <div class="center-label"><a class="project-link" href="https://carlaroigb.github.io/p7/">P7</a></div>
+            </div>
+
+            <!-- P6 / P7 -->
+            <div id="mS">
+                <div class="mXS">
+                    <div class="top"></div>
+                    <div class="right"></div>
+                    <div class="left"></div>
+                    <div class="bottom"></div>
+                    <div class="center-label"><a class="project-link" href="https://carlaroigb.github.io/P.8/">P8</a></div>
+                </div>
+                <div class="mXS">
+                    <div class="top"></div>
+                    <div class="right"></div>
+                    <div class="left"></div>
+                    <div class="bottom"></div>
+                    <div class="center-label"><a class="project-link" href="https://carlaroigb.github.io/P9/">P9</a></div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
